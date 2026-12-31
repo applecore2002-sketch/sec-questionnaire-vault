@@ -1,0 +1,40 @@
+name: 'SecVault Security Questionnaire Coverage Check'
+description: 'Zero-dependency offline Okapi BM25 policy-vault schema & security questionnaire GAP check for CI/CD. Zero LLM calls.'
+author: 'LocaFact Tools'
+
+branding:
+  icon: 'shield'
+  color: 'green'
+
+inputs:
+  vault:
+    description: 'Path to Git-versioned JSON Policy Vault file'
+    required: true
+  questionnaire:
+    description: 'Optional path to buyer CSV/TSV security questionnaire to check coverage against'
+    required: false
+    default: ''
+  min-high:
+    description: 'Minimum confidence percentage (0-100) for HIGH match band'
+    required: false
+    default: '65'
+  fail-on-gap:
+    description: 'Exit with code 1 when any unmapped GAP questions remain'
+    required: false
+    default: 'false'
+
+outputs:
+  total:
+    description: 'Total questions evaluated'
+  high:
+    description: 'Count of HIGH confidence matches'
+  review:
+    description: 'Count of REVIEW matches'
+  gap:
+    description: 'Count of explicit unmapped GAP rows'
+  coverage-pct:
+    description: 'Percentage of questions covered (HIGH + REVIEW)'
+
+runs:
+  using: 'node20'
+  main: 'action-entry.mjs'

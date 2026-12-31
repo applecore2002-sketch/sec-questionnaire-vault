@@ -47,3 +47,18 @@ npm test
 
 - Designed as a deterministic local drafting and citation engine for teams maintaining their own security answer library in Git.
 - Always have your security or legal owner review matched answers before submitting to a buyer.
+
+## GitHub Action & Homebrew Install (v1.1.0)
+
+```yaml
+- uses: applecore2002-sketch/sec-questionnaire-vault@v1.1.0
+  with:
+    vault: './policy-vault.json'
+    questionnaire: './buyer-questionnaire.csv'
+    fail-on-gap: 'false'
+```
+
+```bash
+brew tap applecore2002-sketch/tools
+brew install applecore2002-sketch/tools/sec-questionnaire-vault
+```
